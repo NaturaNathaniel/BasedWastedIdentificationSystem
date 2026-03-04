@@ -1,0 +1,53 @@
+{% extends 'wasteapp/base.html' %}
+{% block content %}
+<div class=\"login-container\" style=\"max-width:480px;margin:20px auto;padding:24px;border-radius:10px;background:linear-gradient(180deg,#f4fff6,#ffffff);box-shadow:0 8px 20px rgba(0,0,0,0.08);border-top:4px solid #2b7a2b;\">
+  <div style=\"text-align:center;margin-bottom:20px;\">
+    <div style=\"font-size:2.5rem;margin-bottom:10px;\">🔐</div>
+    <h2 style=\"margin:0;color:#2b7a2b;font-size:1.6rem;\">Sign in to {{ SITE_NAME }}</h2>
+    <p style=\"margin:8px 0 0;color:#666;font-size:0.95rem;\">Use your account to upload and classify waste</p>
+  </div>
+  {% if error %}
+    <div style="background:#ffe6e6;color:#c62828;padding:14px;border-radius:6px;margin-bottom:14px;border-left:4px solid #c62828;">
+      <p style="margin:0;font-weight:600;">{{ error }}</p>
+      {% if redirect_to_register %}
+        <p style="margin:8px 0 0 0;font-size:0.9rem;">
+          <a href="{% url 'users:register' %}" style="color:#c62828;font-weight:600;text-decoration:underline;transition:all 0.3s;" onMouseOver="this.style.color='#b71c1c'" onMouseOut="this.style.color='#c62828'">Create your EcoScan account now →</a>
+        </p>
+      {% endif %}
+    </div>
+  {% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <label style="display:block;margin-bottom:8px;color:#333;font-weight:600;">Email address</label>
+    <input type="email" name="email" placeholder="you@example.com" required style="width:100%;padding:10px;border:2px solid #dcdcdc;border-radius:6px;margin-bottom:12px;transition:all 0.3s ease;" onFocus="this.style.borderColor='#2b7a2b';this.style.boxShadow='0 0 5px rgba(43,122,43,0.2)'" onBlur="this.style.borderColor='#dcdcdc';this.style.boxShadow='none'" />
+
+    <label style="display:block;margin-bottom:8px;color:#333;font-weight:600;">Password</label>
+    <input type="password" id="loginPassword" name="password" placeholder="••••••••" required style="width:100%;padding:10px;border:2px solid #dcdcdc;border-radius:6px;margin-bottom:12px;transition:all 0.3s ease;" onFocus="this.style.borderColor='#2b7a2b';this.style.boxShadow='0 0 5px rgba(43,122,43,0.2)'" onBlur="this.style.borderColor='#dcdcdc';this.style.boxShadow='none'" />
+
+    <button type="submit" style="width:100%;padding:12px;background:linear-gradient(135deg, #2b7a2b 0%, #1f5a1f 100%);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;transition:all 0.3s ease;box-shadow:0 4px 8px rgba(43,122,43,0.2);font-size:1rem;" onMouseOver="this.style.boxShadow='0 6px 12px rgba(43,122,43,0.3)';this.style.transform='translateY(-2px)'" onMouseOut="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 8px rgba(43,122,43,0.2)'" onMouseDown="this.style.transform='translateY(0)'">Continue</button>
+  </form>
+
+  <script>
+  </script>
+
+  <div style="margin-top:20px;font-size:0.95rem;color:#555;border-top:1px solid #e0e0e0;padding-top:16px;">
+    <p style="margin:8px 0;text-align:center;"><strong>New here?</strong> <a href="{% url 'users:register' %}" style="color:#2b7a2b;font-weight:600;text-decoration:none;transition:all 0.3s;" onMouseOver="this.style.color='#1f5a1f'" onMouseOut="this.style.color='#2b7a2b'">Create an account</a> to get started with waste classification.</p>
+    <p style="margin:8px 0;text-align:center;color:#999;font-size:0.85rem;">💡 Using clear, well-lit photos helps our system identify waste more accurately</p>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 768px) {
+    .login-container {
+      margin: 15px !important;
+    }
+  }
+  @media (max-width: 480px) {
+    .login-container {
+      margin: 10px !important;
+      padding: 16px !important;
+      border-radius: 8px !important;
+    }
+  }
+</style>
+{% endblock %}

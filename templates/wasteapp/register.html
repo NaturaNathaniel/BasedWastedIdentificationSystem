@@ -1,0 +1,9 @@
+{% extends 'wasteapp/base.html' %}
+
+{% block content %}
+<div class="register-redirect" style="text-align:center;margin-top:100px;">
+    <p>We're using a new registration page. Redirecting you now...</p>
+    <p><a href="{% url 'users:register' %}">Click here if you are not redirected.</a></p>
+</div>
+<meta http-equiv="refresh" content="0; url={% url 'users:register' %}">
+{% endblock %}

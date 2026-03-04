@@ -1,0 +1,9 @@
+{% extends 'wasteapp/base.html' %}
+
+{% block content %}
+<div style="text-align:center;margin-top:100px;">
+    <p>This page has moved to the new upload interface.</p>
+    <p><a href="{% url 'waste_detection:upload' %}">Go to new upload</a></p>
+</div>
+<meta http-equiv="refresh" content="0; url={% url 'waste_detection:upload' %}">
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'wasteapp/base.html' %}
+
+{% block content %}
+<div style="text-align:center;margin-top:100px;">
+    <p>The result page has been relocated.</p>
+    <p><a href="{% url 'waste_detection:upload' %}">Start a new scan</a></p>
+</div>
+<meta http-equiv="refresh" content="0; url={% url 'waste_detection:upload' %}">
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "wasteapp/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Classification Result</h2>
+    <img src="{{ scan.image.url }}" class="img-fluid" alt="Scan image">
+    <p><strong>Category:</strong> {{ scan.category }}</p>
+    <p><strong>Confidence:</strong> {{ scan.confidence_score }}</p>
+    <p><strong>Description:</strong> {{ scan.description }}</p>
+</div>
+{% endblock %}
